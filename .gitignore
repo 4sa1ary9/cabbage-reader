@@ -1,0 +1,20 @@
+.DS_Store
+Thumbs.db
+
+# Local editor state
+.vscode/
+.idea/
+
+# Local agent and tool caches
+.tools/
+node_modules/
+npm-cache/
+_cacache/
+.venv/
+venv/
+__pycache__/
+
+# Generated skill packages
+*.skill
+*.zip
+*.tar.gz

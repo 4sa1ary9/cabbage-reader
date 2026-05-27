@@ -1,0 +1,23 @@
+{
+  "skill_name": "cabbage-reader",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Read the local paper sources for Upskilling/raw/toolformer.pdf and rewrite Upskilling/notes/toolformer.md as a Chinese Obsidian reading note. Preserve useful existing content, explain the data construction pipeline, update wiki links where appropriate, and verify image paths.",
+      "expected_output": "A source-grounded Upskilling paper note that follows local README rules, uses correct relative paths, explains LLM-specific training and inference behavior, and reports verification results.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Create a new Graduate crack segmentation paper note from Graduate/raw/example-crack.pdf. Choose the correct notes category from the existing index, extract only useful figures to assets/reading/example-crack/README, explain topology and frequency metrics, and update the index.",
+      "expected_output": "A Graduate note in the correct category with assets in the domain asset folder, CV-specific method and experiment analysis, updated notes/INDEX.md, and no tool cache inside the vault.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Audit Graduate/notes/general/u-net.md for broken image links, formulas without explanations, duplicated wiki concepts, and missing source grounding. Do not rewrite the whole note unless needed; produce focused fixes and a short verification summary.",
+      "expected_output": "A narrowly scoped maintenance pass that respects existing note style, fixes concrete issues, links reusable concepts at first explanation, and summarizes any remaining evidence gaps.",
+      "files": []
+    }
+  ]
+}
