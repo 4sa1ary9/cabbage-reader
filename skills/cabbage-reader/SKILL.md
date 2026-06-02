@@ -1,16 +1,16 @@
 ---
 name: cabbage-reader
-description: 专为 Obsidian research Vault 维护 AI、LLM、agent、multimodal、computer vision 和 segmentation 论文阅读笔记。Use this skill whenever the user asks to read, rewrite, optimize, audit, or create paper notes in Upskilling or Graduate; inspect local AGENTS and README rules first, ground claims in PDFs, TeX source, official project materials, code, and datasets, manage figures, assets, wiki links, and indexes, and write mainly in Chinese.
+description: 专为 Obsidian research Vault 维护 AI 论文阅读笔记、wiki 知识点和学习型知识库。Use this skill whenever the user asks to read, rewrite, optimize, audit, or create paper notes or wiki pages; classify target repositories by reading each candidate repository's README instead of hardcoding folder names, ground claims in PDFs, TeX source, official project materials, code, and datasets, manage figures, assets, wiki links, indexes, and add a fable-style opening to important wiki concepts.
 license: MIT
 compatibility: Works best with a local Markdown or Obsidian vault, filesystem search, PDF or TeX source files, and optional PyMuPDF for figure extraction.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   author: "4sa1ary9"
 ---
 
 # Cabbage Reader
 
-Cabbage Reader turns paper sources into durable Obsidian knowledge-base notes. It is not a generic blog-writing skill. Its job is to preserve evidence, follow the local vault structure, and produce notes that remain useful for later research, wiki extraction, and cross-domain Q&A.
+Cabbage Reader turns paper sources into durable Obsidian knowledge-base notes. It is not a generic blog-writing skill. Its job is to preserve evidence, follow the local vault structure, and produce notes that remain useful for later research, wiki extraction, and cross-repository Q&A.
 
 ## First Principle
 
@@ -19,31 +19,38 @@ Treat the repository rules and local source files as the authority.
 Before writing or rewriting a note, inspect the local instructions in this order when they exist:
 1. Repository-level `AGENTS.md`
 2. Repository-level `KNOWLEDGE_BASE.md`
-3. Domain-level `AGENTS.md`
-4. Domain-level `notes/README.md`
-5. Domain-level `notes/INDEX.md`
-6. Nearby existing notes in the same domain or category
+3. Candidate knowledge-repository `README.md`
+4. Candidate repository `AGENTS.md`
+5. Candidate repository `notes/README.md`
+6. Candidate repository `notes/INDEX.md`
+7. Nearby existing notes in the selected repository or category
 
-If these files disagree, prefer the most local current rule and the existing note organization. Do not force an old template onto a domain that has already evolved.
+If these files disagree, prefer the most local current rule and the existing note organization. Do not force an old template onto a repository that has already evolved.
 
-## Domain Routing
+## README-Driven Repository Routing
 
-Use the paper topic and target path to decide the domain.
+Do not hardcode repository names as the routing rule. Use each candidate repository's README as the source of truth.
 
-- `Upskilling/`: language-model, LLM, NLP, agent, tool use, alignment, retrieval, benchmark, long-context, synthetic data, distillation, and deployment papers.
-- `Graduate/`: computer vision, medical image analysis, crack segmentation, anomaly detection, topology, frequency modeling, segmentation architecture, and reproduction engineering papers.
-- Cross-domain papers: keep the note in the domain where the user or existing index places it, then add cross-domain links only when the connection is genuinely useful.
+When the user asks to add or place knowledge:
 
-Avoid weak links. Shared generic words are not enough; link across domains when the paper touches vision-language models, multimodal reasoning, foundation models for segmentation, LLM-assisted annotation, synthetic data, distillation, evaluation design, or agentic visual workflows.
+1. If the user gives an explicit target path, use it, then read that repository's README to obey its local rules.
+2. If the target is not explicit, list candidate top-level knowledge repositories under the vault root. A candidate usually has a `README.md`, `notes/`, `wiki/`, `raw/`, or `outputs/`.
+3. Read each candidate README and extract its **收纳边界**: what belongs there, what does not, source layout, note layout, wiki rules, and asset rules.
+4. Compare the paper or knowledge item against those README rules.
+5. Pick the repository whose README most directly matches the item's primary purpose.
+6. If two repositories both match, choose by primary research goal, not by incidental keywords.
+7. If the README rules are missing or ambiguous, propose the placement and explain which README sentence or absence caused the uncertainty before editing.
+
+Cross-repository links should be useful for later research. Do not add weak links just because two notes share a generic term.
 
 ## Vault Layout
 
-Follow the current domain structure rather than creating a new one.
+Follow the selected repository's README rather than creating a new structure.
 
-Common domain model:
+Many vaults use a structure like this, but treat it as a fallback, not a rule that overrides README instructions:
 
 ```text
-<domain>/
+<knowledge-repository>/
 ├── raw/       # source material
 ├── notes/     # compiled paper notes
 ├── wiki/      # reusable concepts
@@ -54,11 +61,10 @@ Common domain model:
 
 Default source locations:
 
-- Paper PDF: `raw/<paper>.pdf`
-- TeX or figure source: `raw/<paper>_Source/`, `raw/<paper> TeX Source/`, `raw/<paper>/TeX Source/`, or the domain's existing convention
-- Upskilling note: usually `notes/<paper>.md`
-- Graduate note: usually `notes/<category>/<paper>.md` when the index uses categories such as `general`, `crack`, or `anomaly`
-- Assets: `assets/reading/<paper>/README/`
+- Paper PDF: follow the selected repository README, often `raw/<paper>.pdf`
+- TeX or figure source: follow the selected repository README, often `raw/<paper>_Source/`, `raw/<paper> TeX Source/`, or `raw/<paper>/TeX Source/`
+- Note path: follow the selected repository README and existing `notes/INDEX.md`
+- Assets: follow the selected repository README and nearby notes
 
 Never create reusable tool environments, package caches, virtual environments, `node_modules`, `.tools`, or similar machine-local artifacts inside the vault. Use `C:\Users\Administrator\AppData\Local\Codex\tools\obsidian\` for temporary tooling.
 
@@ -78,14 +84,15 @@ If the paper does not provide enough detail, say that explicitly. Do not fill mi
 
 Use this sequence for paper-note tasks:
 
-1. **Inspect local rules and existing style.** Read the domain guidance and one or two nearby notes before writing.
-2. **Inventory sources.** Confirm the note path, PDF path, available source images, appendix, code, dataset, and current assets.
-3. **Read for mechanism.** Extract the paper's problem, assumptions, data flow, supervision, objective, architecture, training, inference, experiments, ablations, and limitations.
-4. **Curate figures and tables.** Prefer original high-quality figures from TeX source or official materials. Use PDF crops only when better assets are unavailable. Convert tables to Markdown when practical.
-5. **Write or update the note.** Preserve useful user edits and local style. Rewrite only the sections needed for the task.
-6. **Extract and link concepts.** Link the first meaningful explanation of reusable concepts to `wiki/`. Create or update wiki pages only when the concept recurs or the user asks.
-7. **Update indexes when appropriate.** Touch `notes/INDEX.md` only when adding or relocating indexable knowledge.
-8. **Verify before finishing.** Check image paths, links, formulas, tables, headings, and source grounding.
+1. **Resolve repository placement.** Read candidate repository READMEs and choose the target by their stated scope.
+2. **Inspect local rules and existing style.** Read selected repository guidance and one or two nearby notes before writing.
+3. **Inventory sources.** Confirm the note path, PDF path, available source images, appendix, code, dataset, and current assets.
+4. **Read for mechanism.** Extract the paper's problem, assumptions, data flow, supervision, objective, architecture, training, inference, experiments, ablations, and limitations.
+5. **Curate figures and tables.** Prefer original high-quality figures from TeX source or official materials. Use PDF crops only when better assets are unavailable. Convert tables to Markdown when practical.
+6. **Write or update the note.** Preserve useful user edits and local style. Rewrite only the sections needed for the task.
+7. **Extract and link concepts.** Link the first meaningful explanation of reusable concepts to `wiki/`. Create or update wiki pages only when the concept passes the importance gate or the user asks.
+8. **Update indexes when appropriate.** Touch `notes/INDEX.md` only when adding or relocating indexable knowledge.
+9. **Verify before finishing.** Check image paths, links, formulas, tables, headings, and source grounding.
 
 ## Note Structure
 
@@ -117,7 +124,7 @@ Notes may omit a section only when the paper truly does not cover it. For exampl
 
 ## Writing Standards
 
-Write mainly in Chinese unless the user requests otherwise. Keep key technical terms in the format `English term（中文解释）` or the domain's existing equivalent at first mention.
+Write mainly in Chinese unless the user requests otherwise. Keep key technical terms in the format `English term（中文解释）` or the selected repository's existing equivalent at first mention.
 
 Make the note readable for a Chinese reader who may not be comfortable reading the original English paper:
 
@@ -142,7 +149,7 @@ Always distinguish:
 
 When a symbol is easy to confuse, explain it separately near the formula. Do not assume the reader can infer notation from the paper.
 
-## Upskilling Checklist
+## LLM, Agent, and AI Learning Checklist
 
 For LLM, NLP, agent, tool-use, retrieval, alignment, or benchmark papers, analyze these when applicable:
 
@@ -158,9 +165,9 @@ For LLM, NLP, agent, tool-use, retrieval, alignment, or benchmark papers, analyz
 
 For agent papers, explicitly identify the loop: task input, state, thought or plan, action, tool/environment observation, memory update, stopping condition, and failure modes.
 
-## Graduate Checklist
+## Crack and Industrial Defect Vision Checklist
 
-For CV, medical image, crack segmentation, anomaly detection, topology, or frequency-domain papers, analyze these when applicable:
+For crack detection, crack segmentation, industrial defect detection, industrial anomaly detection, topology, or frequency-domain papers, analyze these when applicable:
 
 - Image, mask, patch, label, skeleton, boundary, graph, or topology representation
 - Encoder-decoder structure, backbone, skip connections, attention, Transformer, Mamba, GNN, frequency branch, or topology branch
@@ -170,6 +177,8 @@ For CV, medical image, crack segmentation, anomaly detection, topology, or frequ
 - Qualitative phenomena: fracture, adhesion, missed detection, false detection, boundary thickening, topology break, small-object disappearance, long-range continuity failure
 - Dataset split, annotation quality, resolution, augmentation, patching, and inference stitching
 - Reproduction risks: unavailable code, missing hyperparameters, dataset preprocessing, thresholding, post-processing, and hardware assumptions
+
+Use this checklist for content analysis only. Do not use it as a folder-routing shortcut. Repository placement still comes from README rules.
 
 ## Figures and Tables
 
@@ -187,10 +196,7 @@ Prefer source images in this order:
 2. Clean PDF crops
 3. Screenshots, only when no better source exists
 
-Use relative links from the note location, such as:
-
-- `../assets/reading/<paper>/README/fig1_arch_overview.png` from `Upskilling/notes/<paper>.md`
-- `../../assets/reading/<paper>/README/fig1_arch_overview.png` from `Graduate/notes/<category>/<paper>.md`
+Use relative links from the note location. Derive the correct path from the selected repository README and nearby notes.
 
 When figure extraction is needed, read `references/figure_extraction.md`.
 
@@ -206,17 +212,52 @@ Use wiki links where they help the future reader:
 
 Update `notes/INDEX.md` when adding a new note or changing its location, topic, source PDF, or TeX-source availability.
 
+## Important Knowledge Gate and Fable Opening
+
+When adding a new wiki knowledge point, first decide whether it is important enough to become durable learning material.
+
+Pass the gate when the concept has at least one strong reason:
+
+- It appears across multiple notes or is likely to recur.
+- It explains a foundation mechanism, architecture pattern, training objective, evaluation method, safety boundary, or deployment trade-off.
+- It helps a reader understand AI development, research direction, or practical AI engineering beyond one paper.
+- It changes how a learner should think, compare methods, debug systems, or design future experiments.
+- It is a graduate-level concept that benefits from a deeper metaphor before formal explanation.
+
+Do not create or expand a wiki page for a passing mention, a single-paper implementation detail, a generic term with no learning value, or a concept that the selected repository README says does not belong there. In those cases, keep the explanation inside the paper note or mention it as a future candidate.
+
+For every wiki concept that passes the gate, add a fable-style opening immediately after the title and before the formal definition. Use this exact prompt as the generation brief, replacing `某某` with the target field:
+
+```text
+我希望你从「某某」领域里选一个大概研究生水平的概念。然后通过写一个寓言的方式，间接地把这个概念完整讲出来。最好一直到快结尾时，人才会慢慢意识到这个概念究竟是什么。然后在故事之后，再补一段解释，把你刚才真正要讲的概念说清楚。
+```
+
+Do not paste the prompt into the wiki page unless the user asks. Write the result as:
+
+```markdown
+# 概念名
+## 寓言
+[A short fable that reveals the concept indirectly near the end.]
+
+## 概念解释
+[State the real concept clearly, then continue with definition, mechanism, why it matters, usage in papers, common confusions, and related notes.]
+```
+
+The fable should clarify the concept through structure and causality, not through decorative storytelling. Keep it concise enough that the formal explanation remains the main value of the wiki page.
+
 ## Verification Checklist
 
 Before reporting completion, check the changed files:
 
-- The note follows the domain's current path and naming convention.
+- The note follows the selected repository's current path and naming convention.
+- Repository placement is justified by the selected repository README, not hardcoded folder assumptions.
 - Image links resolve from the note's directory.
 - Local wiki links use correct relative paths and angle brackets where paths contain spaces or punctuation.
 - Important formulas use LaTeX and have symbol plus intuition explanations.
 - Tables are Markdown when practical.
 - Figure captions explain both content and purpose.
 - Claims are grounded in paper evidence or clearly marked as inference.
+- New wiki concepts pass the importance gate; if they pass, the page starts with a fable and formal explanation.
 - `notes/INDEX.md` is updated when needed.
 - No local tool cache or dependency folder was created inside the vault.
 

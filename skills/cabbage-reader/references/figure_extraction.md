@@ -4,24 +4,24 @@ Use this file only when a paper-note task requires extracting or improving figur
 
 ## Asset Location
 
-Store note images under the current domain root:
+Store note images under the selected repository root. Read the selected repository README and nearby notes before choosing the exact asset path.
 
 ```text
-assets/reading/<paper>/README/
+assets/<repository-specific-note-path>/<paper>/
 ```
 
 Examples:
 
 ```text
-Upskilling/assets/reading/react/README/fig1_method_react_loop.png
-Graduate/assets/reading/facs-net/README/fig2_arch_overall.png
+<selected-repository>/assets/notes/papers/<paper>/fig1_method_loop.png
+<selected-repository>/assets/reading/<paper>/README/fig2_arch_overall.png
 ```
 
 Link from the note with a relative path:
 
 ```markdown
-![架构图](../assets/reading/react/README/fig1_method_react_loop.png)
-![架构图](../../assets/reading/facs-net/README/fig2_arch_overall.png)
+![架构图](../assets/notes/papers/<paper>/fig1_method_loop.png)
+![架构图](../../assets/reading/<paper>/README/fig2_arch_overall.png)
 ```
 
 ## Source Priority

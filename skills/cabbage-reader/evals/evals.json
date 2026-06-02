@@ -3,20 +3,20 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "Read the local paper sources for Upskilling/raw/toolformer.pdf and rewrite Upskilling/notes/toolformer.md as a Chinese Obsidian reading note. Preserve useful existing content, explain the data construction pipeline, update wiki links where appropriate, and verify image paths.",
-      "expected_output": "A source-grounded Upskilling paper note that follows local README rules, uses correct relative paths, explains LLM-specific training and inference behavior, and reports verification results.",
+      "prompt": "Add a new Toolformer-style agent paper to my Obsidian vault. Do not assume the target folder from the paper topic alone. Read the candidate repository README files, decide which repository it belongs in from those README rules, then create or update a Chinese paper note with source-grounded training and inference analysis, wiki links, and verification.",
+      "expected_output": "A source-grounded note placed according to repository README rules, with a clear placement rationale, correct relative paths, LLM/agent-specific analysis, and verification results.",
       "files": []
     },
     {
       "id": 2,
-      "prompt": "Create a new Graduate crack segmentation paper note from Graduate/raw/example-crack.pdf. Choose the correct notes category from the existing index, extract only useful figures to assets/reading/example-crack/README, explain topology and frequency metrics, and update the index.",
-      "expected_output": "A Graduate note in the correct category with assets in the domain asset folder, CV-specific method and experiment analysis, updated notes/INDEX.md, and no tool cache inside the vault.",
+      "prompt": "Create a new note for an industrial defect detection paper from local raw sources. Use the repository README files to choose the target repository, extract only useful figures according to the selected repository's asset rules, explain anomaly or defect metrics, qualitative failure modes, and update the index if needed.",
+      "expected_output": "A paper note classified by README-driven routing, with assets in the selected repository's expected location, defect/anomaly-specific method and experiment analysis, index handling, and no tool cache inside the vault.",
       "files": []
     },
     {
       "id": 3,
-      "prompt": "Audit Graduate/notes/general/u-net.md for broken image links, formulas without explanations, duplicated wiki concepts, and missing source grounding. Do not rewrite the whole note unless needed; produce focused fixes and a short verification summary.",
-      "expected_output": "A narrowly scoped maintenance pass that respects existing note style, fixes concrete issues, links reusable concepts at first explanation, and summarizes any remaining evidence gaps.",
+      "prompt": "Create or update a wiki page for a concept like speculative decoding or clDice if it is important enough for long-term learning. Apply the importance gate first. If it passes, put a fable-style opening at the beginning of the wiki page, then explain the real concept formally and link related notes.",
+      "expected_output": "A wiki update that first justifies concept importance, adds a concise fable-style opening for important concepts, follows with formal explanation, and avoids creating durable wiki pages for low-value passing mentions.",
       "files": []
     }
   ]

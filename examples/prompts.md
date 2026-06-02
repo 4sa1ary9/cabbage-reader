@@ -2,32 +2,38 @@
 
 Use these prompts to test whether an agent applies `cabbage-reader` correctly.
 
-## Rewrite an LLM Paper Note
+## README-Driven Repository Routing
 
 ```text
-Use cabbage-reader to rewrite Upskilling/notes/toolformer.md from the local PDF. Read the domain README and index first, preserve useful existing content, explain Toolformer's API-call data construction pipeline, link reusable agent/tool-use concepts, and verify image paths before finishing.
+Use cabbage-reader to add this new paper to my vault. Do not assume whether it belongs in Upskilling or Graduate. Read every candidate repository README first, explain the placement decision from those README rules, then create or update the note.
 ```
 
-## Create a CV Paper Note
+## Rewrite an LLM or Agent Paper Note
 
 ```text
-Use cabbage-reader to create a Graduate note from Graduate/raw/facs-style-paper.pdf. Choose the right notes category from Graduate/notes/INDEX.md, place figures under assets/reading/facs-style-paper/README, explain mask supervision, topology metrics, and qualitative failure modes, then update the index.
+Use cabbage-reader to rewrite the local Toolformer paper note. Read the selected repository README and index first, preserve useful existing content, explain the API-call data construction pipeline, link reusable agent/tool-use concepts, and verify image paths before finishing.
+```
+
+## Create a Crack or Industrial Defect Note
+
+```text
+Use cabbage-reader to create a note for this industrial defect detection paper. Use the repository README files to choose the correct target repository, place figures according to the selected repository's asset rules, explain mask supervision, anomaly metrics, topology or frequency details, and update the index.
+```
+
+## Important Wiki Concept with Fable
+
+```text
+Use cabbage-reader to decide whether "speculative decoding" deserves a wiki page in my vault. If it passes the importance gate, write the wiki page with a fable-style opening before the formal explanation.
 ```
 
 ## Audit a Note
 
 ```text
-Use cabbage-reader to audit Graduate/notes/general/u-net.md. Check source grounding, broken images, formula explanations, wiki links at first explanation, and whether tables should be Markdown. Do focused fixes only.
-```
-
-## Cross-Domain Bridge
-
-```text
-Use cabbage-reader to analyze whether this vision-language segmentation paper belongs under Graduate or Upskilling. Do not create weak links; propose cross-domain links only if they help later research on multimodal reasoning or foundation models for segmentation.
+Use cabbage-reader to audit this note for source grounding, broken images, formula explanations, wiki links at first explanation, and whether tables should be Markdown. Do focused fixes only.
 ```
 
 ## Figure Cleanup
 
 ```text
-Use cabbage-reader to replace low-quality screenshot figures in Upskilling/notes/adam_law.md with original TeX Source images if available. Keep filenames consistent, update Markdown paths, and explain each retained figure.
+Use cabbage-reader to replace low-quality screenshot figures in this paper note with original TeX Source images if available. Keep filenames consistent with the selected repository's asset rules, update Markdown paths, and explain each retained figure.
 ```

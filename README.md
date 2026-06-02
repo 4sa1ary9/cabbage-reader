@@ -1,19 +1,20 @@
 # cabbage-reader
 
-`cabbage-reader` 是一个用于维护 Obsidian 风格研究知识库的 Agent Skill。它面向 AI 论文阅读笔记场景，尤其适合 LLM、AI Agent、多模态、计算机视觉和分割方向的本地论文知识库。
+`cabbage-reader` 是一个用于维护 Obsidian 风格研究知识库的 Agent Skill。它面向 AI 论文阅读笔记、wiki 知识点沉淀和学习型知识库维护场景。
 
-它解决的不是“把论文总结一下”这种单步任务，而是更完整的知识库维护流程：先读取本地规则，再检查 PDF、TeX Source、项目页、代码、已有笔记、wiki 链接、图片路径、公式、表格和索引，最后生成可长期维护的 Markdown 阅读笔记。
+它解决的不是“把论文总结一下”这种单步任务，而是更完整的知识库维护流程：先读取各个知识仓库的 README 来判断材料应该放在哪里，再检查 PDF、TeX Source、项目页、代码、已有笔记、wiki 链接、图片路径、公式、表格和索引，最后生成可长期维护的 Markdown 阅读笔记或 wiki 页面。
 
 English README: [README_EN.md](README_EN.md)
 
 ## 功能
 
 - 创建或改写有来源依据的中文 AI 论文阅读笔记。
-- 根据论文主题在 LLM/Agent 和 CV/Segmentation 两类笔记流程之间切换。
-- 保留类似 `Upskilling/`、`Graduate/` 这样的领域边界和本地目录规范。
+- 根据候选知识仓库的 README 判断材料归属，而不是在 Skill 里硬编码目录名称。
+- 保留不同知识仓库自己的领域边界、目录规范、资产路径和索引规则。
 - 优先使用 PDF、附录、TeX Source、官方项目页、代码仓库和数据集说明作为证据。
-- 按 Obsidian 友好的方式管理图片资源，例如 `assets/reading/<paper>/README/`。
+- 按本地 README 和附近笔记的方式管理 Obsidian 图片资源。
 - 检查或补充 wiki 链接、索引项、公式解释、Markdown 表格和最终验证摘要。
+- 判断新增知识点是否值得沉淀为 wiki；重要知识点会在 wiki 开头加入寓言式引入，再进入正式概念解释。
 
 ## 仓库结构
 
@@ -125,15 +126,15 @@ Claude Code:  ~/.claude/skills/cabbage-reader/
 ## 使用示例
 
 ```text
-Use cabbage-reader to rewrite Upskilling/notes/react.md from the local PDF and existing wiki links. Keep the note Chinese, explain the agent loop, verify image paths, and update the index only if needed.
+Use cabbage-reader to add this new Toolformer-style agent paper to my vault. Read each candidate repository README first, decide where it belongs, then create or update the Chinese note with source-grounded method analysis, wiki links, and verification.
 ```
 
 ```text
-Use cabbage-reader to create a Graduate crack segmentation note from Graduate/raw/my-paper.pdf. Choose the right category from notes/INDEX.md, extract useful figures, explain loss terms and topology metrics, then verify links.
+Use cabbage-reader to create a note for this industrial defect detection paper. Use the repository README files to choose the target repository, extract useful figures, explain loss terms and topology or anomaly metrics, then update the index if needed.
 ```
 
 ```text
-Use cabbage-reader to audit Graduate/notes/general/u-net.md for source grounding, broken asset links, formula explanations, duplicated wiki concepts, and missing related wiki links.
+Use cabbage-reader to create a wiki page for this important concept if it is worth long-term learning. If it passes the importance gate, start the wiki page with a fable-style opening, then explain the concept formally.
 ```
 
 更多示例见 [examples/prompts.md](examples/prompts.md)。
@@ -161,6 +162,8 @@ Use cabbage-reader to audit Graduate/notes/general/u-net.md for source grounding
 这里的 `description` 写得比较具体，是因为很多 agent 会先根据 description 判断是否加载 skill。它不仅要说明“这个 skill 做什么”，还要说明“什么时候应该用它”。
 
 主 `SKILL.md` 只保留流程、决策规则和检查清单。较长的操作细节，例如 PDF 图表提取，放在 `references/` 里，只有需要时再读取。
+
+当前版本的核心设计是 README-driven routing：Skill 不负责提前规定 `Upskilling` 或 `Graduate` 分别放什么，而是要求 agent 读取每个候选知识仓库的 README，从 README 中提取收纳边界，再判断材料归属。
 
 ## 限制
 
